@@ -89,7 +89,7 @@ These rules govern the capability model. Selection of an authorized execution pa
 
 The design MUST use the least complex architecture that fully satisfies identified requirements for safety, correctness, recoverability, maintainability, and reasonably anticipated evolution, unless additional complexity meets the justification tests below.
 
-Whether an architecture fully satisfies identified requirements is determined in relation to the responsibility and objectives of the Architectural Unit being evaluated. Satisfaction of one objective does not by itself determine whether a distinct objective, such as investigating a potential advancement, warrants separate work. A justified investigation does not by itself justify adopting a resulting architecture.
+Whether an architecture fully satisfies identified requirements is determined in relation to the responsibility and objectives of the Architectural Unit being evaluated. An established solution that satisfies those requirements does not, by itself, negate the value of investigating a potentially meaningful scientific, technological, or practical advancement or establish that such investigation is unwarranted. A justified investigation does not by itself justify adopting a resulting architecture.
 
 The evaluation MUST account for the Architectural Unit, its dependents, and the system as a whole. It MUST consider value, risk reduction, durability, anticipated evolution, operational burden, and lifecycle cost rather than judging complexity by the immediate change's size alone.
 
