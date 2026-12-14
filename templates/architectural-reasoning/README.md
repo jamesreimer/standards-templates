@@ -2,7 +2,7 @@
 
 Stable template ID: `architectural-reasoning`
 
-Template edition: `3.0`
+Template edition: `4.0`
 
 Human-facing title:
 
