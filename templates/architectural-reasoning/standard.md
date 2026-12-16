@@ -108,6 +108,10 @@ Repeated defects, exceptions, synchronization failures, or control failures acro
 
 Reasoning SHOULD retain a clear connection to the capability, responsibility, or objective that caused the work. Enabling, governance, validation, transition, and control mechanisms SHOULD be evaluated by their contribution to that objective and the system's durable responsibilities. When those mechanisms substantially outweigh the capability they enable, reviewers SHOULD reconsider the decomposition while accounting for risks that justify substantial safeguards.
 
+Where the ability to establish that an Architectural Unit satisfies its identified requirements, or the cost and timeliness of obtaining that evidence throughout its lifecycle, depends materially on its architecture, the reasoning SHOULD consider that dependence when evaluating architectural alternatives, including consequences arising in other Architectural Units or later lifecycle stages.
+
+Alternatives that improve the ability or efficiency of obtaining such evidence remain subject to the justification tests above. This consideration does not permit reducing the evidence required by applicable requirements and prescribes no particular technique, metric, tool, or record.
+
 ### 8.1 Controls and Safeguards
 
 A control, safeguard, or validation mechanism MUST itself be evaluated as an Architectural Unit under this section.

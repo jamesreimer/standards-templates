@@ -2,7 +2,7 @@
 
 Stable template ID: `architectural-reasoning`
 
-Template edition: `4.0`
+Template edition: `5.0`
 
 Human-facing title:
 
@@ -36,6 +36,7 @@ Use the universal review in [ADOPTION.md](../../ADOPTION.md) first. For this sta
 - whether the authority categories or system-identity criteria conflict with existing delegated authority or responsibility assignments;
 - which current plans, compatibility commitments, controls, and dependent systems rely on boundaries that adoption might cause reviewers to reconsider;
 - how any changed ownership or durable-state interpretation would be reviewed and validated without silently authorizing migration, control bypass, or operational changes;
+- whether existing architectural governance and review processes adequately account for how design alternatives affect the availability, cost, and timeliness of evidence that an Architectural Unit satisfies its identified requirements, including consequences for other Architectural Units or later lifecycle stages;
 - which existing authority governs consequential evidence-producing activity that architectural validation may call for, and how adoption remains distinguishable from authorization to perform that activity;
 - whether existing review evidence can demonstrate the required reasoning without duplicating an adequate design-review process.
 
