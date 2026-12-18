@@ -144,10 +144,18 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe` and
-`.venv\Scripts\pre-commit.exe` instead. Initial dependency and hook installation
-needs network access; required link checking is offline. CI runs the same
-pre-commit composition, using Python 3.12 and exactly Node 24.22.1.
+Activate the environment, or put its executable directory first on PATH, before
+running the checks. The system-language standards, edition and Python test hooks
+invoke `python3` from PATH. Confirm `python3 --version` reports Python 3.12 or
+later in the shell that runs pre-commit. Invoking the venv's pre-commit by
+absolute path does not select the interpreter used by those hooks.
+
+On Windows, create the environment with `py -3.12 -m venv .venv` and use
+`.venv\Scripts\python.exe` and `.venv\Scripts\pre-commit.exe` for setup and
+invocation. Ensure `python3` on PATH resolves to the supported interpreter
+for the system hooks. Initial dependency and hook installation needs network
+access. Required link checking is offline. CI runs the same pre-commit
+composition, with Python 3.12 on PATH and exactly Node 24.22.1.
 
 Stage intended new files so native hooks include them, then run:
 
