@@ -1,17 +1,19 @@
 // Process entry point only: every invocation owns its Marked configuration.
 import { LinkChecker } from "linkinator";
-import { mkdtemp, writeFile, rm, stat } from "node:fs/promises";
+import { mkdtemp, writeFile, realpath, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import {
   repositoryIdentity,
   pageIdentity,
+  validateLocalTarget,
 } from "./requested-file-identity.mjs";
+import { validatePhysicalTarget } from "./physical-link-target.mjs";
 import { observations } from "./link-frontmatter.mjs";
 
 // Linkinator calls this for the initial local URL before discovering links.
 // Only its ephemeral serving origin may be requested, including redirects.
-function offlineOptions(root, paths, recordOrigin) {
+function offlineOptions(root, paths, blockedTargets, recordOrigin) {
   let origin;
   return {
     path: paths,
@@ -23,10 +25,23 @@ function offlineOptions(root, paths, recordOrigin) {
     timeout: 10000,
     retry: false,
     retryErrors: false,
-    linksToSkip(url) {
-      origin ??= new URL(url).origin;
+    async linksToSkip(href) {
+      const url = new URL(href);
+      origin ??= url.origin;
       recordOrigin?.(origin);
-      return new URL(url).origin !== origin;
+      if (url.origin !== origin) return true;
+      try {
+        const target = validateLocalTarget(root, url);
+        await validatePhysicalTarget(root, target);
+        if (url.pathname.endsWith("/")) {
+          await validatePhysicalTarget(root, join(target, "index.html"));
+        }
+        return false;
+      } catch {
+        // Prevent the request. The wrapper turns this skip into a hard failure.
+        blockedTargets.add(url.pathname.slice(1) + url.search + url.hash);
+        return true;
+      }
     },
   };
 }
@@ -39,11 +54,13 @@ async function selfCheck() {
       join(root, "probe.md"),
       "---\nprobe: phantom\n---\n\n# Body\n\n[body](#body)\n[metadata](#probe-phantom)\n",
     );
+    const blockedTargets = new Set();
     const result = await new LinkChecker().check(
-      offlineOptions(root, ["probe.md"]),
+      offlineOptions(await realpath(root), ["probe.md"], blockedTargets),
     );
     const broken = result.links.filter((link) => link.state === "BROKEN");
     if (
+      blockedTargets.size ||
       result.passed ||
       observations.yamlErrors.length ||
       broken.length !== 1 ||
@@ -68,7 +85,7 @@ try {
   if (!paths.length || paths.some((path) => /^https?:/i.test(path))) {
     throw new Error("Supply repository-relative local Markdown paths.");
   }
-  const root = process.cwd();
+  const root = await realpath(process.cwd());
   const requested = new Map();
   for (const path of paths) {
     if (isAbsolute(path))
@@ -76,7 +93,16 @@ try {
         `Supply a repository-relative path: ${JSON.stringify(path)}`,
       );
     const identity = repositoryIdentity(root, path);
-    const info = await stat(resolve(root, identity)).catch(() => undefined);
+    const file = resolve(root, identity);
+    try {
+      await validatePhysicalTarget(root, file);
+    } catch (error) {
+      throw new Error(
+        `Requested-file attestation failed for ${JSON.stringify(path)}: ${error.message}`,
+        { cause: error },
+      );
+    }
+    const info = await stat(file).catch(() => undefined);
     if (!info?.isFile())
       throw new Error(
         `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
@@ -84,12 +110,13 @@ try {
     requested.set(identity, path);
   }
   const pages = [];
+  const blockedTargets = new Set();
   const checker = new LinkChecker();
   let origin;
   // Snapshot the public URL immediately; do not retain a mutable event object.
   checker.on("pagestart", (page) => pages.push(String(page)));
   const result = await checker.check(
-    offlineOptions(root, paths, (value) => {
+    offlineOptions(root, paths, blockedTargets, (value) => {
       origin = value;
     }),
   );
@@ -117,9 +144,14 @@ try {
       );
     }
   }
+  if (blockedTargets.size) result.passed = false;
   console.log(
     JSON.stringify(
-      { result, yamlErrors: observations.yamlErrors },
+      {
+        result,
+        yamlErrors: observations.yamlErrors,
+        ...(blockedTargets.size && { blockedTargets: [...blockedTargets] }),
+      },
       (key, value) =>
         value instanceof Error ? { message: value.message } : value,
     ),

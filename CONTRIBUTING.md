@@ -134,20 +134,28 @@ records; they do not inherit this repository's releases as their own history.
 
 ## Validation
 
-Install Python 3.10 or later, Git, and Node.js 24.22.1 or a later Node 24 release
+Install Python 3.12 or later, Git, and Node.js 24.22.1 or a later Node 24 release
 (including npm), then set up the validation tools. This Node baseline applies to
 repository development tooling, not to organizations adopting the standards:
 
 ```sh
 npm ci --ignore-scripts
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 ```
 
-On Windows, use `.venv\Scripts\python.exe` and
-`.venv\Scripts\pre-commit.exe` instead. Initial dependency and hook installation
-needs network access; required link checking is offline. CI runs the same
-pre-commit composition, using Python 3.12 and exactly Node 24.22.1.
+Activate the environment, or put its executable directory first on PATH, before
+running the checks. The system-language standards, edition and Python test hooks
+invoke `python3` from PATH. Confirm `python3 --version` reports Python 3.12 or
+later in the shell that runs pre-commit. Invoking the venv's pre-commit by
+absolute path does not select the interpreter used by those hooks.
+
+On Windows, create the environment with `py -3.12 -m venv .venv` and use
+`.venv\Scripts\python.exe` and `.venv\Scripts\pre-commit.exe` for setup and
+invocation. Ensure `python3` on PATH resolves to the supported interpreter
+for the system hooks. Initial dependency and hook installation needs network
+access. Required link checking is offline. CI runs the same pre-commit
+composition, with Python 3.12 on PATH and exactly Node 24.22.1.
 
 Stage intended new files so native hooks include them, then run:
 
@@ -381,7 +389,7 @@ Commit hooks do not replace the full all-files command before a PR.
 
 ### Maintenance and evidence
 
-Dependabot covers Actions, pip, and npm monthly. Update hook revisions with
+Dependabot covers Actions, pip, and npm weekly. Update hook revisions with
 `.venv/bin/pre-commit autoupdate --freeze`, reviewing revisions and compatibility.
 Keep the Markdownlint hook and rule tests on the same root npm graph. Update dependency pins
 and lock together; retain the effective-renderer startup probe rather than

@@ -107,6 +107,7 @@ tests/fixtures/yaml-stream.yaml
 tests/link-validation/
 tests/link-validation.test.mjs
 tests/link-validation/README.md
+tests/link-validation/containment-observer.mjs
 tests/link-validation/contract.json
 tests/link-validation/import-control.mjs
 tests/link-validation/native-control.mjs
@@ -123,5 +124,6 @@ tools/check-repository-markdown.mjs
 tools/check-repository-policy.mjs
 tools/link-frontmatter.mjs
 tools/markdownlint-files.cjs
+tools/physical-link-target.mjs
 tools/requested-file-identity.mjs
 web-standards-assessment-guidance.md
