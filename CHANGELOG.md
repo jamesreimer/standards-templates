@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.0] - 2026-12-21
+
+### Changed
+
+- **Breaking:** Require Python 3.12+ on PATH for repository system hooks and pre-commit 4.7.0, and update the shared Markdown, formatting, and CI tooling ([`53f3e43`](https://github.com/jamesreimer/standards-templates/commit/53f3e43dfbe9103ec3af9f4f2cd5add7543277dd), [#209](https://github.com/jamesreimer/standards-templates/pull/209))
+- Advance Architectural Reasoning from edition `3.0` to `4.0`. Judge whether an architecture fully satisfies identified requirements against the Architectural Unit’s responsibility and objectives. An established solution that meets those requirements does not, by itself, make investigating a potentially meaningful advance unwarranted. A justified investigation does not, by itself, justify adoption. ([`63d0dfe`](https://github.com/jamesreimer/standards-templates/commit/63d0dfe69cf13768cd11d9e8bdab5f7fe7437c33), [#205](https://github.com/jamesreimer/standards-templates/pull/205))
+- Advance Architectural Reasoning from edition `4.0` to `5.0`. Where architecture materially affects whether, at what cost, or how promptly evidence of requirement satisfaction can be obtained, the reasoning SHOULD consider that dependence when evaluating alternatives, including effects in other Architectural Units or later lifecycle stages. This consideration does not permit reducing evidence required by applicable requirements. The provision prescribes no technique, metric, tool, or record. ([`fd9955b`](https://github.com/jamesreimer/standards-templates/commit/fd9955b958bf1b870bc7d6bcc5ed5a937eaad4ce), [#207](https://github.com/jamesreimer/standards-templates/pull/207))
+- Apply physical containment checks to link validation while keeping both Markdown selection routes, exact-file attestation, and the repository symlink policy ([`53f3e43`](https://github.com/jamesreimer/standards-templates/commit/53f3e43dfbe9103ec3af9f4f2cd5add7543277dd), [#209](https://github.com/jamesreimer/standards-templates/pull/209))
+- Run scoped Dependabot version updates weekly and keep security and major updates separate ([`384304d`](https://github.com/jamesreimer/standards-templates/commit/384304d7328394a654b121f47022b3eefb7cb712), [#196](https://github.com/jamesreimer/standards-templates/pull/196))
+
+### Fixed
+
+- Update ESLint to 10.17.0 and Markdownlint CLI2 to 0.24.2 with supported dependency resolutions for repository validation advisories ([`8b83f2e`](https://github.com/jamesreimer/standards-templates/commit/8b83f2eb765f7058d522316910893540c8a22cf5), [#208](https://github.com/jamesreimer/standards-templates/pull/208))
+
 ## [1.5.0] - 2026-10-24
 
 ### Changed
@@ -102,6 +116,7 @@
 
 _First stable release of the reusable standards and policy template library._
 
+[1.6.0]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.0
 [1.5.0]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.5.0
 [1.4.2]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.4.2
 [1.4.1]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.4.1
