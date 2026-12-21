@@ -119,12 +119,14 @@ sources of detailed history, decisions, and publication evidence. Do not add
 per-template changelogs or source-pin/adoption ledgers. Publication of this library
 does not adopt or update an organization's independently governed standards.
 
-Pending summaries stay in PR descriptions until an actual release version and
-date are selected. Do not add an `Unreleased` section, invent a future release, or
-place new work under a published version. Once a release section is being
-prepared, include further notable changes to that release in the same PR that
-introduces them. Maintainers curate the retained summaries and verify the whole
-delta during [release preparation](MAINTAINING.md#tag-preparation-and-publication).
+Keep pending summaries in PR descriptions. Changelog and release-note drafts
+prepared before selecting the publication date stay undated in PR descriptions
+or external preparation records. Do not add an `Unreleased` section, invent a
+version or date, or place new work under a published version. Once the dated
+release section has been added, include further notable changes to that release
+in the same PR that introduces them. Maintainers curate the retained summaries
+and verify the whole delta during
+[release preparation](MAINTAINING.md#tag-preparation-and-publication).
 
 The initial history from `v1.0.0` through `v1.2.1` was backfilled from retained
 release notes, publication timestamps, tags, diffs, and merged PRs; the entries
