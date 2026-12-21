@@ -128,31 +128,43 @@ The published library contract means template identity, template paths, and the 
 For each future release:
 
 1. confirm that `origin` identifies `jamesreimer/standards-templates`, fetch current canonical `main` and tags, and require a clean working tree;
-2. choose an unused version under the repository version rules, checking local and remote tags and all GitHub Releases, including drafts. Through the ordinary reviewed PR workflow, prepare its actual [CHANGELOG.md](CHANGELOG.md) section before selecting the final candidate. Review every change since the previous release against [summaries retained in PR descriptions](CONTRIBUTING.md#changelog), including carried-forward summaries; verify that all notable changes are represented and resolve missing or unclear summaries from authors and retained evidence. Curate existing interpretation rather than reconstructing history from scratch;
+2. choose an unused version under the repository version rules, checking local and remote tags and all GitHub Releases, including drafts. Define the release scope and review every change since the previous release against [summaries retained in PR descriptions](CONTRIBUTING.md#changelog), including carried-forward summaries. Verify that all notable changes are represented and resolve missing or unclear summaries from authors and retained evidence;
+
+   Changelog entries and release notes may be drafted before selecting the date.
+   Keep those drafts undated in PR descriptions or external preparation records.
+   Use any draft entries, detailed Git history, PRs, and issues to summarize the
+   release delta, including adoption and consumer impact as needed. Complete
+   substantive review and preliminary qualification using applicable PR checks
+   and other validation evidence before selecting the date.
 
    The release section may ship in the same PR as a release-bearing change when
-   the intended repository release version, release scope, and intended UTC
-   publication date are established. In that path, complete this step's existing
-   release-delta verification in the same PR before merge, accounting for every
-   change since the previous release against retained summaries. Under the
+   it can be finalized and reviewed in that PR before merge. Complete the
+   release-delta verification in that PR. Under the
    [squash-only durable-reference guidance](CONTRIBUTING.md#changelog), earlier
    already-canonical changes may cite canonical commits while the current same-PR
    change cites the PR. Mixed reference forms are acceptable when they accurately
    reflect publication state.
 
-   Use the separate reviewed changelog-preparation path when the intended version,
-   release scope, or intended UTC publication date is not established for the
-   substantive PR, when that PR has already merged without the release section,
-   or when correction is required after merge. Establish the release facts before
-   preparing the section in that later PR. Aggregating multiple earlier changes
-   does not itself require a separate changelog PR.
+   Use a separate reviewed changelog-preparation PR if the substantive PR will
+   merge or has already merged without the release section, or if correction
+   is needed after merge. Either path can prepare several changes together and
+   keep the date unset until finalization;
 
-3. identify the full commit SHA of the exact merged revision intended for release, and verify its membership in current canonical `main` history and the merge/review evidence; when the merge method produces a different commit from the reviewed candidate, verify that the merged commit and reviewed candidate have identical tree object IDs before release;
-4. confirm repository CI passed for that revision, check it out, and run the complete validation in [CONTRIBUTING.md](CONTRIBUTING.md#validation); require passing checks and a clean working tree. If checks change files or a defect requires correction, submit the correction through the contribution workflow and select and validate the resulting merged revision before proceeding;
-5. recheck that the selected release version remains unused in local tags, remote tags, and existing GitHub Releases, including drafts; prepare the release notes described below outside the checkout so it remains clean. A failed availability check does not establish that a version is unused;
-6. create an annotated Git tag targeting that exact commit;
-7. before pushing, verify that the tag ref identifies a tag object, inspect its annotation, and confirm that its target resolves to the intended full commit SHA;
-8. with release publication authorization, push only the verified release tag without force, then verify the remote tag as described below.
+3. select the intended UTC publication date immediately before finalizing the
+   release section in [CHANGELOG.md](CHANGELOG.md). Use the earliest feasible
+   date unless intentional scheduling calls for a later date. Consider when
+   publication authorization is expected and when the owner can be available.
+   Allow time for protected merge, exact merged commit qualification, and
+   authorized publication and verification. For a deliberately scheduled
+   release, finalize as close to publication as practicable while leaving time
+   for these steps. Finalize and review the dated section through the ordinary
+   PR workflow before selecting the final candidate;
+4. identify the full commit SHA of the exact merged revision intended for release, and verify its membership in current canonical `main` history and the merge/review evidence; when the merge method produces a different commit from the reviewed candidate, verify that the merged commit and reviewed candidate have identical tree object IDs before release;
+5. confirm repository CI passed for that revision, check it out, and run the complete validation in [CONTRIBUTING.md](CONTRIBUTING.md#validation); require passing checks and a clean working tree. If checks change files or a defect requires correction, submit the correction through the contribution workflow and select and validate the resulting merged revision before proceeding;
+6. recheck that the selected release version remains unused in local tags, remote tags, and existing GitHub Releases, including drafts. A failed availability check does not establish that a version is unused. Recheck the date's feasibility and stop if the planned window is no longer feasible. Finalize the release notes described below against the qualified changelog and keep the publication copy outside the checkout;
+7. create an annotated Git tag targeting that exact commit;
+8. before pushing, verify that the tag ref identifies a tag object, inspect its annotation, and confirm that its target resolves to the intended full commit SHA;
+9. with release publication authorization, push only the verified release tag without force on the UTC date in the changelog heading. Immediately before pushing, confirm the date matches and enough time remains for remote tag verification and any planned GitHub Release publication and verification. Wait if the scheduled date is still ahead. If the planned window is no longer feasible, stop and use the reviewed correction procedure below before pushing.
 
 Use [Common Changelog](https://common-changelog.org/) for the release section:
 version without `v`, a `YYYY-MM-DD` date, newest versions first, and applicable
@@ -188,9 +200,12 @@ change while the release-bearing PR remains open, correct them in that same PR
 with proportionate re-review under the ordinary review process. This includes
 crossing UTC midnight when the intended publication day changes.
 
-If correction is required after merge but before tagging, correct the section
+If correction is required after merge but before pushing the tag, correct the section
 through a reviewed PR and select and fully validate the resulting merged candidate
-again, preserving step 3's reviewed-candidate / published-tree correspondence.
+again, preserving step 4's reviewed-candidate / published-tree correspondence.
+If a tag exists locally for the superseded candidate, confirm it is absent from
+the remote before replacing it. If the tag has been pushed, use the applicable
+publication or recovery procedure below.
 After publication, use the reviewed successor-PR correction path below, including
 its publication-date verification. A prepared section does not authorize
 publication.
@@ -227,7 +242,9 @@ Published release tags are immutable: do not move, delete, or recreate them to i
 
 The Git tag identifies the release. Optional GitHub Release metadata may present notes and other release information for that tag; it does not replace the tag or its target verification. Use the complete tag as the GitHub Release title, for example `v1.1.1`, following the upstream default display convention. Semantic Versioning governs version numbers, not release titles.
 
-When using GitHub Release metadata, create it only after remote tag verification and require the intended existing tag (for example, `gh release create` with `--verify-tag`, `--title "$tag"`, and the explicit repository). That option prevents implicit tag creation; it does not verify tag type or target. Read back the release and confirm that it is published, not a draft or prerelease, that its tag and title both equal the intended complete tag, that its notes are correct, and that its page and source archives are available. Recheck the remote tag object and peeled commit against the same verified SHAs after publication. Apply the same stop-and-inspect rule if creation or verification fails; preserve the already-published tag.
+When using GitHub Release metadata, create it only after remote tag verification and require the intended existing tag (for example, `gh release create` with `--verify-tag`, `--title "$tag"`, and the explicit repository). That option prevents implicit tag creation; it does not verify tag type or target. Immediately before creating the GitHub Release, confirm the current UTC date matches the changelog heading. If the dates differ after the push, stop, inspect the remote tag and Release state, and preserve the pushed tag. To complete a still-unpublished GitHub Release on a different UTC date, obtain explicit recovery authorization for that date. Reverify the same remote tag object and target, confirm the Release is still unpublished, and check the current UTC date against that authorization before completing publication. Afterward, record the actual date and correct the changelog through the reviewed successor PR process below.
+
+Read back the release and confirm that it is published, not a draft or prerelease, that its tag and title both equal the intended complete tag, that its notes are correct, and that its page and source archives are available. Recheck the remote tag object and peeled commit against the same verified SHAs after publication. Apply the same stop-and-inspect rule if creation or verification fails; preserve the already-published tag.
 
 After publication, verify the changelog date against the actual GitHub Release
 `publishedAt` UTC date. For a tag-only release, compare the heading date with the

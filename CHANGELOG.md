@@ -9,6 +9,7 @@
 - Advance Architectural Reasoning from edition `4.0` to `5.0`. Where architecture materially affects whether, at what cost, or how promptly evidence of requirement satisfaction can be obtained, the reasoning SHOULD consider that dependence when evaluating alternatives, including effects in other Architectural Units or later lifecycle stages. This consideration does not permit reducing evidence required by applicable requirements. The provision prescribes no technique, metric, tool, or record. ([`fd9955b`](https://github.com/jamesreimer/standards-templates/commit/fd9955b958bf1b870bc7d6bcc5ed5a937eaad4ce), [#207](https://github.com/jamesreimer/standards-templates/pull/207))
 - Apply physical containment checks to link validation while keeping both Markdown selection routes, exact-file attestation, and the repository symlink policy ([`53f3e43`](https://github.com/jamesreimer/standards-templates/commit/53f3e43dfbe9103ec3af9f4f2cd5add7543277dd), [#209](https://github.com/jamesreimer/standards-templates/pull/209))
 - Run scoped Dependabot version updates weekly and keep security and major updates separate ([`384304d`](https://github.com/jamesreimer/standards-templates/commit/384304d7328394a654b121f47022b3eefb7cb712), [#196](https://github.com/jamesreimer/standards-templates/pull/196))
+- Select the earliest feasible UTC publication date when finalizing the changelog and require explicit recovery authorization if a planned GitHub Release slips past that date after tag push ([#213](https://github.com/jamesreimer/standards-templates/pull/213)).
 
 ### Fixed
 
