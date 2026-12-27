@@ -4,6 +4,10 @@
 
 What changed and why?
 
+If current guidance could be materially affected, summarize its updates and any
+material reasons checked guidance still applies. Identify the owner of any
+separate material update and any interim limits on reliance.
+
 ## Changelog
 
 Propose a concise repository-release changelog summary with supporting references,

@@ -22,6 +22,35 @@ It applies across technical, operational, production, research, publishing, and 
 
 The reusable template is [`standard.md`](standard.md).
 
+## Examining the intended durable state
+
+Start with the unit's responsibility, identified requirements, and expected
+lifecycle. What capabilities, authoritative information, external providers,
+and compatibility conditions matter to people or systems that use, operate,
+recover, maintain, or evolve it? Trace who supplies and relies on each material
+dependency and what would fail if it were absent or incompatible. Where the
+design materially affects whether evidence can be obtained, or its cost or
+timeliness, consider those effects when comparing designs.
+
+Before claiming completion, compare material expectations with the state
+actually delivered and the guidance people will rely on. Keep uncertainty
+visible where it could change the conclusion. Distinguish what belongs in the
+durable state from what is needed during a transition and what is retained as
+evidence. This informative prompt can be used within an existing review.
+[Sections 9–10](standard.md#9-final-state-and-transition-mechanisms) and
+[12–13](standard.md#12-architectural-conclusion-validation) cover the applicable
+architectural requirements.
+
+For example, a replacement room-booking service needs authoritative room and
+booking records, an identity provider for access, and a calendar feed that
+existing clients can use. The facilities team might verify a representative
+booking and calendar subscription, then use the current recovery instructions
+to restore a booking and confirm it still appears in the feed. A successful
+import or a reachable feed URL alone leaves those capabilities unverified. The
+import script may retire once the agreed transfer checks pass. The import
+results may remain as evidence while the new booking records serve as the
+authoritative source.
+
 ## Adoption
 
 Use the repository-level [ADOPTION.md](../../ADOPTION.md) review before adopting this template. Adoption assigns organizational authority; this template and its source material do not supply that authority by themselves.
