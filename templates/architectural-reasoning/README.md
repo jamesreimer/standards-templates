@@ -29,16 +29,19 @@ lifecycle. What capabilities, authoritative information, external providers,
 and compatibility conditions matter to people or systems that use, operate,
 recover, maintain, or evolve it? Trace who supplies and relies on each material
 dependency and what would fail if it were absent or incompatible. Where the
-design materially affects whether evidence can be obtained, or its cost or
-timeliness, consider those effects when comparing designs.
+design materially affects whether you can establish that the unit meets its
+requirements, or the cost or timeliness of that evidence, consider those effects
+when comparing designs under [Proportional Architecture](standard.md#8-proportional-architecture).
 
 Before claiming completion, compare material expectations with the state
-actually delivered and the guidance people will rely on. Keep uncertainty
-visible where it could change the conclusion. Distinguish what belongs in the
-durable state from what is needed during a transition and what is retained as
-evidence. This informative prompt can be used within an existing review.
-[Sections 9–10](standard.md#9-final-state-and-transition-mechanisms) and
-[12–13](standard.md#12-architectural-conclusion-validation) cover the applicable
+actually delivered and the guidance people will rely on. If uncertainty could
+change the conclusion, account for the limitation under
+[Architectural Conclusion Validation](standard.md#12-architectural-conclusion-validation),
+for example by qualifying the claim to what the evidence supports. Distinguish
+what belongs in the durable state from what is needed during a transition and
+what is retained as evidence. This informative prompt can be used within an
+existing review. [Sections 9–10](standard.md#9-final-state-and-transition-mechanisms)
+and [13](standard.md#13-architectural-completion-review) cover the applicable
 architectural requirements.
 
 For example, a replacement room-booking service needs authoritative room and
