@@ -65,7 +65,10 @@ Before merging a material change:
 5. confirm that examples remain informative and do not silently change the rule;
 6. check documents for unintended domain-specific assumptions or unnecessary workflow prescriptions;
 7. update `README.md`, `ADOPTION.md`, `NAMING.md`, or `CATALOG.md` only when their repository-level responsibilities are affected;
-8. verify internal links and manually re-check affected external claims;
+8. verify internal links and manually re-check affected external claims. Compare
+   material current guidance with the candidate and authoritative sources,
+   including relevant unchanged files. Verify any material rationale for keeping
+   affected guidance as written;
 9. review each proposed template edition transition against the content diff, including correction evidence and rename lineage;
 10. confirm squash-only repository merge settings and the default-branch ruleset remain in force;
 11. inspect the complete diff for unintended scope, authority, naming, licensing, or lifecycle changes.
@@ -161,6 +164,13 @@ For each future release:
    PR workflow before selecting the final candidate;
 4. identify the full commit SHA of the exact merged revision intended for release, and verify its membership in current canonical `main` history and the merge/review evidence; when the merge method produces a different commit from the reviewed candidate, verify that the merged commit and reviewed candidate have identical tree object IDs before release;
 5. confirm repository CI passed for that revision, check it out, and run the complete validation in [CONTRIBUTING.md](CONTRIBUTING.md#validation); require passing checks and a clean working tree. If checks change files or a defect requires correction, submit the correction through the contribution workflow and select and validate the resulting merged revision before proceeding;
+
+   Verify that affected public guidance and adoption instructions describe that
+   exact merged revision. Check that the source tree intended for the tag and
+   other promised distribution paths supply their stated contents. Reuse review
+   evidence where its relevant inputs still match. Check unverified claims or
+   contents and resolve material discrepancies before tagging.
+
 6. recheck that the selected release version remains unused in local tags, remote tags, and existing GitHub Releases, including drafts. A failed availability check does not establish that a version is unused. Recheck the date's feasibility and stop if the planned window is no longer feasible. Finalize the release notes described below against the qualified changelog and keep the publication copy outside the checkout;
 7. create an annotated Git tag targeting that exact commit;
 8. before pushing, verify that the tag ref identifies a tag object, inspect its annotation, and confirm that its target resolves to the intended full commit SHA;

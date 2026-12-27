@@ -40,7 +40,14 @@ Before creating or changing an adopted artifact:
 
 Templates in this repository may be adopted independently. References to sibling templates generally describe conceptual boundaries, related subjects, or optional companions. A sibling reference does not by itself require the adopting organization to adopt that sibling standard.
 
-If a future template genuinely depends on another adopted standard, that dependency should be stated explicitly rather than inferred from an ordinary cross-reference.
+Where a template defines a dependency for a conformance claim, follow that
+template's condition. For example, the
+[Web Experience Baseline](templates/web-experience-baseline/standard.md#3-declared-baseline-composition)
+requires all six standards in its [required companion set](templates/web-experience-baseline/README.md#required-companion-set)
+for a claim to the unchanged Baseline (`WEB-BASE-002`). The assessment identifies
+the adopted version or immutable revision of the Baseline and of every companion
+used for the conclusion (`WEB-BASE-003`). Each companion remains independently
+adoptable. Organizations may select or adapt standards for their own purposes.
 
 ## Illustrative relationship information
 

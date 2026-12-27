@@ -21,6 +21,14 @@ issue's substantive requirements. Use a non-closing reference when material
 post-merge obligations remain. Routine synchronization and branch housekeeping
 alone do not defer an otherwise complete issue.
 
+When a change could materially affect current guidance on setup, contribution,
+validation, security reporting, adoption, or publication, compare the affected
+guidance with the candidate. Correct inaccurate instructions, examples, and claims
+in the same change where ownership and authority permit. Record the updates and
+any material reason for keeping checked guidance as written in the PR. If a
+material update belongs elsewhere, identify its owner and any interim limits on
+reliance.
+
 ## Addition decisions
 
 Apply the repository-wide [addition-decision model](README.md#design-principle) before adding templates, repository structure, metadata, validation, automation, taxonomy, or related machinery.
@@ -237,9 +245,10 @@ instead of adding inline exceptions. This removes the Markdown comment
 configuration parsing route; it does not prevent nested executable CLI2 option
 files or all TOML configuration parsing, and does not replace patched packages.
 
-Markdownlint CLI2 0.24.0 (markdownlint 0.42.0) uses RE2JS for `frontMatter`
-expressions. This narrows the previously supported JavaScript `RegExp` syntax:
-custom patterns using lookahead can throw `RE2JSSyntaxException` and need
+The locked `markdownlint` dependency used by Markdownlint CLI2 matches
+`frontMatter` expressions with RE2JS. See [package-lock.json](package-lock.json)
+for the exact versions. This narrows the previously supported JavaScript `RegExp`
+syntax: custom patterns using lookahead can throw `RE2JSSyntaxException` and need
 supported no-lookahead equivalents. Verify custom patterns before updating;
 the repository's root defaults do not configure custom `frontMatter`. The
 real-CLI regression checks a supported custom opener, skipped metadata, genuine
