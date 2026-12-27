@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.2] - 2026-12-27
+
+### Changed
+
+- Add informative guidance for examining the intended durable state under Architectural Reasoning edition 5.0, and clarify how the Web Experience Baseline's existing six-companion conformance condition applies alongside independent adoption ([`fe7c443`](https://github.com/jamesreimer/standards-templates/commit/fe7c44306dd1d0a724fd8921d6b8ef89c915ddbf), [#222](https://github.com/jamesreimer/standards-templates/pull/222)).
+- Check materially affected documentation through the existing contribution, review, and exact-release qualification procedures ([`fe7c443`](https://github.com/jamesreimer/standards-templates/commit/fe7c44306dd1d0a724fd8921d6b8ef89c915ddbf)).
+
+### Fixed
+
+- Point contributors to the npm lockfile for the exact Markdownlint versions ([`fe7c443`](https://github.com/jamesreimer/standards-templates/commit/fe7c44306dd1d0a724fd8921d6b8ef89c915ddbf)).
+
 ## [1.6.1] - 2026-12-27
 
 _The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
@@ -126,6 +137,7 @@ _The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c
 
 _First stable release of the reusable standards and policy template library._
 
+[1.6.2]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.2
 [1.6.1]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.1
 [1.6.0]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.0
 [1.5.0]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.5.0
