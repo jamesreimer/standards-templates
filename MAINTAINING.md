@@ -128,6 +128,10 @@ The published library contract means template identity, template paths, and the 
 
 ### Tag preparation and publication
 
+Before preparing a release,
+[review open Dependabot PRs](CONTRIBUTING.md#reviewing-dependabot-pull-requests).
+Reviewed proposals may remain open and outside the release scope.
+
 For each future release:
 
 1. confirm that `origin` identifies `jamesreimer/standards-templates`, fetch current canonical `main` and tags, and require a clean working tree;

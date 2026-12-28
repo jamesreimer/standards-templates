@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.3] - 2026-12-28
+
+### Changed
+
+- **Breaking for copied Dependabot configurations:** Replace `eslint-tooling` with `routine-tooling`, narrow `@eslint/*` to `@eslint/js`, and group eligible Prettier and selected parser version updates. Review open Dependabot proposals during issue triage and before release preparation ([#225](https://github.com/jamesreimer/standards-templates/pull/225)).
+- Update Marked from 18.4.1 to 18.4.4 for repository link validation ([`ea6ec62`](https://github.com/jamesreimer/standards-templates/commit/ea6ec62a31dd6a58b9f966959a2ce74609a65fc7), [#215](https://github.com/jamesreimer/standards-templates/pull/215)).
+- Update Prettier from 3.10.2 to 3.10.3 for formatting checks ([`bb4cec1`](https://github.com/jamesreimer/standards-templates/commit/bb4cec1200f1f512d704a8241d652cd6834185ab), [#214](https://github.com/jamesreimer/standards-templates/pull/214)).
+- Update Markdownlint CLI2 from 0.24.2 to 0.25.0 and its locked js-yaml from 5.5.0 to 5.5.1 ([`5078dd8`](https://github.com/jamesreimer/standards-templates/commit/5078dd81409a2a56591d9a269d67e5a3416503f8), [#216](https://github.com/jamesreimer/standards-templates/pull/216)).
+
 ## [1.6.2] - 2026-12-27
 
 ### Changed
@@ -137,6 +146,7 @@ _The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c
 
 _First stable release of the reusable standards and policy template library._
 
+[1.6.3]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.3
 [1.6.2]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.2
 [1.6.1]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.1
 [1.6.0]: https://github.com/jamesreimer/standards-templates/releases/tag/v1.6.0
