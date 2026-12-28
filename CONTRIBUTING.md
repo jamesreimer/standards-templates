@@ -412,3 +412,22 @@ repository-policy/selection tests, and composition tests. The composition suite
 verifies actual pre-commit fail-fast behavior and native YAML stream handling.
 Manually review affected external claims and governing semantics as described in
 [MAINTAINING.md](MAINTAINING.md); automated checks do not establish those facts.
+
+### Reviewing Dependabot pull requests
+
+Review open Dependabot PRs when triaging open issues and before preparing a
+release. Find them with
+`repo:jamesreimer/standards-templates is:pr is:open author:app/dependabot`.
+
+The `routine-tooling` group combines minor and patch npm version updates for
+the [explicit package list](.github/dependabot.yml), including Prettier and
+selected parsers. Markdownlint CLI2, Linkinator, major updates, security-update
+proposals, and unlisted packages remain outside the group. Ordinary version
+updates can still contain security fixes.
+
+Apply the repository's normal checks, review, and merge authorization. Routine
+updates can be handled in their own PRs, with a brief reason when closing one.
+Use an existing issue or open a categorized issue when work needs a durable
+record beyond the PR, such as a security finding without a usable fix, a
+deliberate deferral, or an update requiring further changes. A security issue
+stays open until its own completion criteria are met.
